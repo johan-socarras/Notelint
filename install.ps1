@@ -48,8 +48,8 @@ foreach ($c in @('python', 'python3', 'py')) {
     $pre = if ($c -eq 'py') { @('-3') } else { @() }
     # Do not redirect a native command's stderr while EAP is 'Stop': under
     # Windows PowerShell 5.1 anything Python writes to stderr on startup
-    # becomes a terminating error, and the candidate was dropped without
-    # saying why.
+    # becomes a terminating error, and the candidate would be dropped
+    # without saying why.
     $saved = $ErrorActionPreference
     $ErrorActionPreference = 'Continue'
     try { & $cmd.Source @pre '-c' $probe 2>&1 | Out-Null }
@@ -172,8 +172,7 @@ A verification method that does not work is worse than none, because the next
 reader trusts it.
 "@
         # Set-Content -Encoding UTF8 writes a BOM under Windows PowerShell
-        # 5.1, and the linter then rejected the very note this just wrote.
-        # UTF8Encoding($false) does not.
+        # 5.1, and no note should carry one. UTF8Encoding($false) does not.
         $seed = Join-Path (Convert-Path $projNotes) 'what-this-project-is.md'
         [System.IO.File]::WriteAllText($seed, $note, (New-Object System.Text.UTF8Encoding $false))
         Write-Ok "First project created: $FirstProject"

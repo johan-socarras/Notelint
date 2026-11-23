@@ -36,7 +36,7 @@ the note is a rule of conduct, the section is titled "How to apply" and says how
 you notice the rule was broken. A todo that someone closes by decision says so,
 and that is its verification.
 
-Four more rules, each learned from a verification that did not work:
+Four more rules for a verification that works:
 
 - **Commands use the same anchors as `evidence:`** — paths relative to the
   project or to the base — and the file or folder a command reads

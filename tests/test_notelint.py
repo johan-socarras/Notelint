@@ -394,7 +394,7 @@ def a_blocking_cycle_is_reported_not_hidden(base):
 
 
 # --------------------------------------------------------------------------
-# Encoding and frontmatter shapes the parser used to swallow or die on.
+# Encoding and frontmatter shapes the parser has to survive.
 # --------------------------------------------------------------------------
 
 

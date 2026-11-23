@@ -403,7 +403,7 @@ up, or an `incident` note with the cause and the chain stays put. Encoding
 hypothetical branches ahead of time is how a note system turns into a bad issue
 tracker.
 
-Two details that took a test each to get right: a chain that spans projects
+Two details have a test each: a chain that spans projects
 renders with the foreign project named beside the note, and a **cycle** — notes
 that block each other, so nothing can start — gets its own section instead of
 silently vanishing from the view for lack of a root.

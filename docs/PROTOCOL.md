@@ -195,8 +195,8 @@ work that still talks about the old plan. Four habits close that gap:
 ## Someone else may be editing right now
 
 Another session — another person, or another agent — can be working in the
-same base at the same time. It happens: once, eleven new notes appeared in
-the middle of a review.
+same base at the same time, and new notes can appear in the middle of a
+review.
 
 Before editing a note you did not write in this session, look at its `reviewed`
 date and its modification time on disk. If someone just touched it, do not write

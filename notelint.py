@@ -857,8 +857,8 @@ def check(notes, clashes, base, V, ambiguous=()):
     # 6. propagation: B was reviewed after A, and A said it depends on B, and
     #    B's body is no longer the one A was confirmed against. `notelint
     #    review A` keeps a fingerprint of B; re-confirming B without changing a
-    #    word then fires nothing at A. With no fingerprint it fires as it always
-    #    did: noisy, never silent.
+    #    word then fires nothing at A. With no fingerprint it fires on the dates
+    #    alone: noisy, never silent.
     prints = read_fingerprints(base)
     for i, n in sorted(notes.items()):
         ra = as_date(n["reviewed"])
@@ -1622,8 +1622,8 @@ def report_width(asked):
 
 
 def finding_lines(rows, width, column):
-    """The printed lines of one category. Unwrapped, the layout the report
-    has always had. Wrapped, the id column shrinks to `column` - the longest
+    """The printed lines of one category. Unwrapped, one line per finding
+    with the id in a fixed column. Wrapped, the id column shrinks to `column` - the longest
     id in the report - and a message that runs past `width` continues under
     its own start. Words are never split, so a path stays in one piece even
     when that leaves a line too long."""
