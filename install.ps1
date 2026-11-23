@@ -39,7 +39,8 @@ Write-Host ""
 # --------------------------------------------------------------- requirements
 Write-Step "Checking requirements"
 
-$py = $null
+$pyExe = $null
+$pyPre = @()
 foreach ($c in @('python', 'python3', 'py')) {
     $cmd = Get-Command $c -ErrorAction SilentlyContinue
     if (-not $cmd) { continue }
@@ -59,11 +60,10 @@ foreach ($c in @('python', 'python3', 'py')) {
         # string: 'C:\Program Files\Python312\python.exe' split in two.
         $pyExe = $cmd.Source
         $pyPre = $pre
-        $py = $pyExe
         break
     }
 }
-if (-not $py) {
+if (-not $pyExe) {
     Die "Python 3.8+ is required. Install it from python.org or: winget install Python.Python.3.12"
 }
 Write-Ok ((& $pyExe @pyPre '--version' 2>&1) -join ' ')
@@ -156,7 +156,7 @@ links:
   related: []
 ---
 
-## What this is
+## What it is
 
 Replace this with one paragraph saying what $FirstProject actually is, for
 someone who has never seen it. Not what you plan to do with it - what it is
@@ -215,17 +215,19 @@ reader trusts it.
 
     # ------------------------------------------------------------- what next
     Write-Step "Done"
+    # The command to copy, with the launcher's -3 when Python was found as 'py'.
+    $run = "& `"$pyExe`"" + (($pyPre | ForEach-Object { " $_" }) -join '')
     Write-Host ""
     Write-Host "  Your base:  $Base"
     Write-Host ""
     Write-Host "  Lint it, and regenerate INDEX.md / OPEN.md:"
-    Write-Host "    cd `"$Base`"; & `"$pyExe`" tools\notelint.py ." -ForegroundColor Cyan
+    Write-Host "    cd `"$Base`"; $run tools\notelint.py ." -ForegroundColor Cyan
     Write-Host ""
     Write-Host "  Just look, change nothing:"
-    Write-Host "    cd `"$Base`"; & `"$pyExe`" tools\notelint.py . --report-only" -ForegroundColor Cyan
+    Write-Host "    cd `"$Base`"; $run tools\notelint.py . --report-only" -ForegroundColor Cyan
     Write-Host ""
     Write-Host "  Next: write your first real note, from the base:"
-    Write-Host "    & `"$pyExe`" tools\notelint.py new `"$FirstProject`" fact my-first-claim --title `"One claim`"" -ForegroundColor Cyan
+    Write-Host "    $run tools\notelint.py new `"$FirstProject`" fact my-first-claim --title `"One claim`"" -ForegroundColor Cyan
     Write-Host "  Fill in the file it prints, then run the linter again."
     Write-Host ""
 }

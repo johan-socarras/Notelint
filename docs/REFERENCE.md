@@ -12,10 +12,10 @@ directories above it, so quoting `evidence/shots/panel.md` does not leave
 `evidence` looking unclaimed. And citing a directory by name claims what it
 holds — but only a directory you actually named: a parent that is merely
 implied by a deeper citation does not claim its other children, or one file
-would claim every sibling. Matching on the bare name was the earlier
-behaviour and it had a hole you could drive a project through: a new directory
-called `legal`, `src` or `tests` never showed up, because those words were
-already written somewhere in the notes for an unrelated reason.
+would claim every sibling. Matching on the bare name would leave a hole you
+could drive a project through: a new directory called `legal`, `src` or `tests`
+would never show up, because those words are already written somewhere in the
+notes for an unrelated reason.
 
 ### A comment after the path
 

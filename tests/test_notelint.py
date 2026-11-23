@@ -9,7 +9,7 @@ exactly like a clean codebase, so each check is proven to fail when it should.
 
     python tests/test_notelint.py
 """
-import sys, shutil, tempfile, datetime
+import os, io, re, sys, json, shutil, tempfile, datetime, contextlib
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -454,7 +454,6 @@ def quoted_values_read_like_bare_ones(base):
 
 @case
 def a_note_that_cannot_be_read_is_a_finding_not_a_crash(base):
-    import os
     note(base, "Alpha", "one")
     (base / "Alpha" / "notes" / "folder.md").mkdir()
     try:
@@ -579,7 +578,6 @@ def a_space_in_the_first_segment_still_blocks_a_claim_from_the_body(base):
 
 @case
 def project_filter_keeps_cross_project_links_whole(base):
-    import io, contextlib
     note(base, "Alpha", "lesson", title="A lesson learned in Alpha")
     note(base, "Beta", "uses-lesson", title="Beta rests on the Alpha lesson",
          depends="lesson")
@@ -654,7 +652,6 @@ def an_unprocessed_inbox_line_is_a_finding(base):
 
 @case
 def the_inbox_shows_under_a_project_filter(base):
-    import io, contextlib
     note(base, "Alpha", "one")
     (base / "INBOX.md").write_text(INBOX.format(name="kite"), encoding="utf-8")
     with contextlib.redirect_stdout(io.StringIO()) as out:
@@ -877,7 +874,6 @@ def how_to_verify_goes_last(base):
 
 @case
 def unreviewed_notes_print_dependencies_first(base):
-    import io, contextlib
     old = str(TODAY - datetime.timedelta(days=notelint.DAYS_UNREVIEWED + 5))
     note(base, "Alpha", "aaa-leaf", title="Built on top of the ground", reviewed=old,
          depends="zzz-ground")
@@ -895,7 +891,6 @@ def unreviewed_notes_print_dependencies_first(base):
 
 
 def quiet(fn, *args):
-    import io, contextlib
     with contextlib.redirect_stdout(io.StringIO()) as out:
         rc = fn(*args)
     return rc, out.getvalue()
@@ -1146,7 +1141,6 @@ def the_header_counts_in_singular_and_plural(base):
 
 @case
 def version_prints_and_exits_zero(base):
-    import io, contextlib
     buf = io.StringIO()
     try:
         with contextlib.redirect_stdout(buf):
@@ -1167,7 +1161,6 @@ def version_prints_and_exits_zero(base):
 def every_category_belongs_to_exactly_one_level(base):
     assert not set(notelint.ERRORS) & set(notelint.REVIEWS), "a category in both levels"
     src = Path(notelint.__file__).read_text(encoding="utf-8")
-    import re
     emitted = set(re.findall(r'out\.append\(\("([a-z ?]+)"', src))
     emitted |= {"inbox", "duplicate id"}
     missing = emitted - set(notelint.ERRORS) - set(notelint.REVIEWS)
@@ -1254,6 +1247,16 @@ def no_history_md_without_history(base):
     note(base, "Alpha", "live", title="Still true")
     quiet(notelint.main, [str(base)])
     assert not (base / "Alpha" / "HISTORY.md").exists()
+
+
+@case
+def a_view_left_alone_is_not_reported_as_regenerated(base):
+    note(base, "Alpha", "live", title="Still true")
+    (base / "INDEX.md").write_text("my own index\n", encoding="utf-8")
+    rc, out = quiet(notelint.main, [str(base)])
+    assert (base / "INDEX.md").read_text(encoding="utf-8") == "my own index\n"
+    assert "except the 1 file left alone above" in out, \
+        "the last line must not claim it rewrote a file it left alone"
 
 
 # --------------------------------------------------------------------------
@@ -1362,7 +1365,6 @@ def review_refuses_an_unknown_id(base):
 def redate(base, project, name, when, folder="notes"):
     p = base / project / folder / (name + ".md")
     text = p.read_text(encoding="utf-8")
-    import re
     p.write_text(re.sub(r"(?m)^reviewed: .*$", "reviewed: " + when, text), encoding="utf-8")
 
 
@@ -1395,7 +1397,6 @@ def review_records_the_fingerprints_inside_the_base(base):
     note(base, "Alpha", "ground", title="The underlying decision")
     note(base, "Alpha", "leaf", title="Something built on top", depends="ground")
     cli(base, "review", "leaf")
-    import json
     data = json.loads((base / ".notelint" / "fingerprints.json").read_text(encoding="utf-8"))
     assert "ground" in data["fingerprints"]["leaf"]
     assert ("unclaimed", "Alpha") not in run(base)
@@ -1527,7 +1528,6 @@ def the_readme_shows_what_the_linter_prints(base):
     """The report in the README is not typed by hand: it is this run, on the
     day it names, at the width it names. Only inside a clone, where the two
     checks that read modification times stay quiet (see `under_git`)."""
-    import re
     root = Path(notelint.__file__).resolve().parent
     readme, example = root / "README.md", root / "example"
     if not (readme.is_file() and example.is_dir() and notelint.under_git(example)):

@@ -81,10 +81,9 @@ there.** Unexplained material is material nobody dares delete in six months.
    `/home/you/kb/Alpha/evidence/x.md` works on the machine that wrote it and is
    dead in every clone, and the linter reports it as `FORMAT` with the relative
    path to write instead. Citing something deep also claims the
-   directories above it. Mentioning a bare name in a sentence is not enough —
-   that was the earlier rule, and it meant a new directory called `legal`, `src`
-   or `tests` never surfaced, because those words were already written somewhere
-   for an unrelated reason. A name with a space at the top of the project goes
+   directories above it. Mentioning a bare name in a sentence is not enough: a
+   word like `src` or `tests` is already written somewhere for an unrelated
+   reason. A name with a space at the top of the project goes
    in `evidence:`: between backticks it could be a command, and is not read as
    a path.
 
@@ -196,8 +195,8 @@ work that still talks about the old plan. Four habits close that gap:
 ## Someone else may be editing right now
 
 Another session — another person, or another agent — can be working in the
-same base at the same time. It happens: eleven new notes
-appearing in the middle of a review is a real thing that has occurred.
+same base at the same time. It happens: once, eleven new notes appeared in
+the middle of a review.
 
 Before editing a note you did not write in this session, look at its `reviewed`
 date and its modification time on disk. If someone just touched it, do not write

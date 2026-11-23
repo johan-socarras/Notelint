@@ -156,7 +156,7 @@ links:
   related: []
 ---
 
-## What this is
+## What it is
 
 Replace this with one paragraph saying what $FIRST actually is, for someone who
 has never seen it. Not what you plan to do with it - what it is today.

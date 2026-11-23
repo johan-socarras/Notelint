@@ -104,33 +104,24 @@ five minutes, stop and say so in one line.
 - With no project in view, it means **all of them**.
 - Explicit instructions about what to update always win over this default.
 
-## What the files do not say, and you need to know
+## What an agent most often gets wrong
 
-- **Someone else may be editing the same base right now** — another session, or a
-  colleague. Before touching a note you did not write in this session, check its
-  `reviewed` date and the file's modification time. Do not overwrite recent work,
-  and if the change you were about to make is already there, say so and move on
-  instead of redoing it.
-- **Paths in `evidence:` are relative** to the project or to the base. An
-  absolute one works only on the machine that wrote it, and the linter reports
-  it.
-- **Never invent a "How to verify".** If you cannot name the command, path or
-  screen where someone could check the claim, the note is not `current` — it is
-  `unverified`. A verification step that does not work is worse than none,
-  because the next reader will trust it.
-- **Never delete a note to tidy up.** A wrong turn becomes `dropped` **with the
-  reason**, so nobody proposes it again in six months believing it is new. A
-  replaced note becomes `superseded`, and the note replacing it says so. To get
-  the past out of the way, move the file to the project's `history/`.
-- **The date in `reviewed` is the one the linter prints** in its header — the
-  machine's local date — not your own clock, which may run on UTC and turn the
-  day over hours early. `review` writes that date for you; a future `reviewed`
-  is a format error.
-- **Report what changed** when you finish: notes touched, closed, opened. A
-  silent update is indistinguishable from no update.
-- **If you were asked to run something when you finish** (a script that shuts
-  down, sleeps or backs up the machine), run it last: after the linter is clean
-  and after you have reported what changed.
+The protocol covers each of these in full; they are named here because they
+are the steps an agent skips:
+
+- someone else editing the same base right now ("Someone else may be editing
+  right now");
+- a "How to verify" you have not run: if you cannot name the command, path or
+  screen, the note is `unverified` (step 2);
+- deleting instead of `dropped` with the reason, or moving to `history/`
+  (step 5);
+- the date in `reviewed`, which is the linter's local date, not your clock
+  (step 6);
+- finishing without saying what changed (step 8).
+
+One thing the protocol does not say: **if you were asked to run something when
+you finish** (a script that shuts down, sleeps or backs up the machine), run it
+last, after the linter is clean and after you have reported what changed.
 
 ## Why this skill is short
 

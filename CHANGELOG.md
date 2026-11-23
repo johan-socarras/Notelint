@@ -13,6 +13,21 @@ follow [Semantic Versioning](https://semver.org/).
   (Obsidian or any Markdown editor, the file manager). Drawn by
   [docs/make_images.py](docs/make_images.py), whose `--check` now covers it.
 
+### Fixed
+
+- The last line of a run no longer says every view was regenerated when one
+  of them was left alone because it was not written by notelint.
+- On Windows, when Python is found as the `py` launcher, the commands the
+  installer prints at the end now carry its `-3`.
+- The first note the installers write opens with "What it is", like every
+  note `new` writes.
+
+### Changed
+
+- The agent skill no longer restates the protocol: it names the steps an agent
+  most often skips and points to each. The template points to the protocol for
+  closing a todo instead of repeating it.
+
 ## [2.0.0] - 2026-11-11
 
 The report now tells apart what is broken from what only asks for a look, and

@@ -77,17 +77,9 @@ verify" has to be the last section, and the linter says so if it is not._
   with `supersedes`) · `dropped` (decided against, with the reason) ·
   `unverified` (needs checking; it **keeps blocking** whatever it blocked, and
   checking it is the first job, not treating it as closed).
-  **A todo that got done is closed in its own note**, without creating another:
-  `python tools/notelint.py close <id>` makes `type` a `fact`, adds the line
-  "Was a todo until YYYY-MM-DD" and files it in `history/` (or in `notes/` while
-  a live note rests on it); you rewrite the title as a statement and make "How
-  to verify" check that it is done. The file is not renamed (links go by id).
-  Two exceptions: if it has a non-empty `blocks`, clear that first or close it
-  as `superseded` plus a new note; and if the outcome carries more than the todo
-  note can hold, also `superseded` plus a new note.
-  **What no longer describes the present moves to the project's `history/`**,
-  same file name: a closed note, or a `fact`, `incident` or `idea` about what
-  already happened. It keeps its links and stops aging.
+  **A todo that got done is closed in its own note** with
+  `python tools/notelint.py close <id>`, and **what no longer describes the
+  present moves to the project's `history/`**: both are step 5 of `PROTOCOL.md`.
 - **expires** — optional. After this date the claim must be re-verified.
 - **reviewed** — bump it whenever someone confirms the note still holds, even if
   not a word changes: `python tools/notelint.py review <id>`. After 60 days the
