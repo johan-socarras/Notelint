@@ -393,6 +393,15 @@ def a_blocking_cycle_is_reported_not_hidden(base):
         "a cycle has no root, so both notes would silently vanish from the view"
 
 
+@case
+def a_chain_across_projects_names_the_other_project(base):
+    note(base, "Alpha", "gate", title="Decide the wire format", type="todo", blocks="client")
+    note(base, "Beta", "client", title="Write the client", type="todo")
+    text = open_view(base)
+    assert "  - [Write the client](../Beta/notes/client.md) _(Beta)_" in text, \
+        "the link leaves the project, and the line says which one it goes to"
+
+
 # --------------------------------------------------------------------------
 # Encoding and frontmatter shapes the parser has to survive.
 # --------------------------------------------------------------------------
@@ -450,6 +459,37 @@ def quoted_values_read_like_bare_ones(base):
         "YAML allows quotes, and a title with a colon needs them: \"fact\" is fact"
     notes, V = loaded(base)
     assert notes["one"]["title"] == "Postmortem: the outage", "the quotes are not the title"
+
+
+@case
+def a_title_that_begins_and_ends_with_a_quoted_word_is_kept_whole(base):
+    note(base, "Alpha", "one", title='"notes" are not "docs"')
+    notes, V = loaded(base)
+    assert notes["one"]["title"] == '"notes" are not "docs"', \
+        "those quotes belong to two words, not around the value"
+
+
+@case
+def a_list_at_the_keys_own_indent_keeps_an_item_with_a_colon(base):
+    note(base, "Alpha", "one")
+    p = base / "Alpha" / "notes" / "one.md"
+    p.write_text(p.read_text(encoding="utf-8").replace(
+        "evidence:\n", "evidence:\n- https://example.com/spec\n- evidence/gone.md\n"),
+        encoding="utf-8")
+    notes, V = loaded(base)
+    assert notes["one"]["evidence"] == ["https://example.com/spec", "evidence/gone.md"], \
+        "YAML allows the list unindented; a URL's colon does not make the item a key"
+    assert ("dead evidence", "one") in run(base), "and what follows the URL is still checked"
+
+
+@case
+def a_file_without_frontmatter_is_one_finding(base):
+    note(base, "Alpha", "one")
+    (base / "Alpha" / "notes" / "readme.md").write_text(
+        "# Not a note\n\n" + "A line.\n" * (notelint.MAX_LINES + 10), encoding="utf-8")
+    about = [c for c, i in run(base) if i == "readme"]
+    assert about == ["format"], \
+        "one fault, one finding: no type, no status, no title and no project are the same fault"
 
 
 @case
@@ -571,8 +611,7 @@ def a_space_in_the_first_segment_still_blocks_a_claim_from_the_body(base):
 
 
 # --------------------------------------------------------------------------
-# Second pass, 2026-09-08: what --project, an unverified blocker and a
-# cited directory actually mean.
+# What --project, an unverified blocker and a cited directory mean.
 # --------------------------------------------------------------------------
 
 
@@ -622,7 +661,7 @@ def a_cited_file_does_not_claim_its_siblings(base):
 
 
 # --------------------------------------------------------------------------
-# Checks carried over from the knowledge base notelint grew out of.
+# The inbox, modification times, and the checks on statuses, blocks and versions.
 # --------------------------------------------------------------------------
 
 
@@ -1333,6 +1372,18 @@ def new_writes_the_spanish_vocabulary(base):
 
 
 @case
+def the_views_name_the_files_of_their_vocabulary(base):
+    d = base / "Alfa" / "notes"
+    d.mkdir(parents=True)
+    (d / "semilla.md").write_text("---\ntitulo: X\ntipo: hecho\nproyecto: Alfa\n"
+                                  "estado: vigente\n---\n", encoding="utf-8")
+    quiet(notelint.main, [str(base)])
+    index = (base / "INDICE.md").read_text(encoding="utf-8")
+    assert "`ABIERTO.md` is the work list" in index and "OPEN.md" not in index, \
+        "a Spanish base has no OPEN.md to be sent to"
+
+
+@case
 def new_refuses_a_taken_or_malformed_id(base):
     note(base, "Alpha", "one")
     assert cli(base, "new", "Alpha", "fact", "one", "--title", "X")[0] == 2
@@ -1340,6 +1391,17 @@ def new_refuses_a_taken_or_malformed_id(base):
     assert cli(base, "new", "Alpha", "nonsense", "fine", "--title", "X")[0] == 2
     assert cli(base, "new", "Nowhere", "fact", "fine", "--title", "X")[0] == 2
     assert cli(base, "new", "Alpha", "fact", "fine", "--title", "x" * 200)[0] == 2
+
+
+@case
+def new_never_writes_over_a_file_whose_name_differs_only_in_case(base):
+    note(base, "Alpha", "My-Note", title="Written by hand")
+    mine = base / "Alpha" / "notes" / "My-Note.md"
+    rc, out = cli(base, "new", "Alpha", "fact", "my-note", "--title", "A new one")
+    assert "Written by hand" in mine.read_text(encoding="utf-8"), \
+        "on Windows and macOS my-note.md is My-Note.md: the note that was there stays"
+    if (base / "Alpha" / "notes" / "MY-NOTE.MD").exists():      # case tells nothing apart here
+        assert rc == 2 and "already a file" in out, out
 
 
 @case
@@ -1424,6 +1486,17 @@ def close_turns_a_todo_into_a_fact_in_history(base):
     assert "type: fact" in text and "title: The importer shipped" in text
     assert "**Was a todo until " + str(TODAY) + ".**" in text
     assert run(base) == set()
+
+
+@case
+def closing_an_unverified_todo_leaves_a_current_fact(base):
+    note(base, "Alpha", "work", title="Ship the importer", type="todo", status="unverified",
+         where="todo")
+    rc, out = cli(base, "close", "work")
+    assert rc == 0, out
+    text = (base / "Alpha" / "history" / "work.md").read_text(encoding="utf-8")
+    assert "status: current" in text, "done is not in doubt any more"
+    assert run(base) == set(), "close must not leave a note the next run reports"
 
 
 @case

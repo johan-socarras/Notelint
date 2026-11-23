@@ -64,8 +64,9 @@ note:** `new <project> <type> <id> --title "…"` creates one from the template,
 dated today and filed by its type; `review <id> …` sets `reviewed` on the notes
 you confirmed; `close <id>` closes a todo that is done. They write the header
 and the date; what the note says is still yours. For the shape of a note and
-what each field means, read `templates/note.md`, which sits beside the protocol
-in both layouts.
+what each field means, read `templates/note.md`, at the root of the base or of
+the clone.
+
 `OPEN.md` shows the work (with blocking chains in order) and `INDEX.md` shows the
 content. Both are generated — never edit them by hand.
 

@@ -21,6 +21,20 @@ follow [Semantic Versioning](https://semver.org/).
   installer prints at the end now carry its `-3`.
 - The first note the installers write opens with "What it is", like every
   note `new` writes.
+- An `evidence:` list written at its key's own indent, which YAML allows, no
+  longer loses everything from the first item that holds a colon (a URL) on.
+- `new` refuses an id whose file is already there under another case, instead
+  of writing over it on Windows and macOS.
+- `close` on an `unverified` todo leaves a `current` fact. It left an
+  `unverified` one, which the next run reported as misfiled in `history/`.
+- A file without frontmatter is one `format` finding, not five.
+- In a Spanish base the indexes name `ABIERTO.md` and "Cómo se comprueba", not
+  `OPEN.md` and "How to verify".
+- A title that begins and ends with a quoted word keeps its quotes.
+- `review` and `close` say so when a note cannot be written, instead of
+  stopping with a traceback.
+- On Windows, the commands the installer prints at the end carry the full path
+  of the base when `-Base` was given as a relative one.
 
 ### Changed
 

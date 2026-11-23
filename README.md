@@ -46,6 +46,7 @@ sixty days old never breaks your CI.
 [Generated views](#generated-views-never-hand-edited) ·
 [Projects and languages](#multi-project-multi-language) ·
 [AI agents](#working-with-an-ai-agent) ·
+[Make it yours](#make-it-yours) ·
 [Design notes](#design-notes) ·
 [Tests](#tests)
 

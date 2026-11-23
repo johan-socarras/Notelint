@@ -111,6 +111,8 @@ try {
         New-Item -ItemType Directory -Path $Base -Force | Out-Null
         Write-Ok "Created $Base"
     }
+    # Absolute from here on, so the commands printed at the end work from anywhere.
+    $Base = Convert-Path -LiteralPath $Base
 
     New-Item -ItemType Directory -Path (Join-Path $Base 'tools') -Force | Out-Null
     New-Item -ItemType Directory -Path (Join-Path $Base 'templates') -Force | Out-Null
