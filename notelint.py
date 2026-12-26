@@ -46,7 +46,7 @@ import os, sys, re, json, shutil, hashlib, datetime, textwrap, unicodedata, argp
 import subprocess, urllib.parse
 from pathlib import Path
 
-__version__ = "2.0.0"
+__version__ = "2.0.1"
 
 try:
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")

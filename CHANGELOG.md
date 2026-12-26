@@ -6,6 +6,10 @@ follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [2.0.1] - 2026-12-25
+
+Fixes for faults that passed without a word, and shorter docs.
+
 ### Added
 
 - A third picture in the README, at the top of "Working with an AI agent": the
@@ -111,6 +115,7 @@ The first public release.
 - A one-command installer for Linux, macOS and Windows, and an agent skill for
   Claude Code.
 
-[Unreleased]: https://github.com/johan-socarras/notelint/compare/v2.0.0...HEAD
+[Unreleased]: https://github.com/johan-socarras/notelint/compare/v2.0.1...HEAD
+[2.0.1]: https://github.com/johan-socarras/notelint/releases/tag/v2.0.1
 [2.0.0]: https://github.com/johan-socarras/notelint/releases/tag/v2.0.0
 [1.0.0]: https://github.com/johan-socarras/notelint/releases/tag/v1.0.0
